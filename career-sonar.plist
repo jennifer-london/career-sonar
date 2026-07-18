@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Install:
+    cp career-sonar.plist ~/Library/LaunchAgents/com.londonlab.career-sonar.plist
+    launchctl load ~/Library/LaunchAgents/com.londonlab.career-sonar.plist
+
+  Unload:
+    launchctl unload ~/Library/LaunchAgents/com.londonlab.career-sonar.plist
+
+  Manual trigger:
+    launchctl start com.londonlab.career-sonar
+
+  Note: WorkingDirectory is hardcoded below. Update it to wherever the
+  repo is cloned on this machine before loading.
+-->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.londonlab.career-sonar</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>run.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/jenniferlondon/career-sonar</string>
+
+  <!-- Run every Monday (Weekday=2) and Thursday (Weekday=5) at 06:00 -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Weekday</key>
+      <integer>2</integer>
+      <key>Hour</key>
+      <integer>6</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+    <dict>
+      <key>Weekday</key>
+      <integer>5</integer>
+      <key>Hour</key>
+      <integer>6</integer>
+      <key>Minute</key>
+      <integer>0</integer>
+    </dict>
+  </array>
+
+  <key>StandardOutPath</key>
+  <string>/tmp/career-sonar-stdout.log</string>
+
+  <key>StandardErrorPath</key>
+  <string>/tmp/career-sonar-stderr.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
